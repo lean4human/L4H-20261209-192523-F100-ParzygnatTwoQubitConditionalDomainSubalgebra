@@ -24,6 +24,30 @@
           "value": "条件域是使相应条件映射保持正性的最大算子系统。该猜想问，在双量子比特情形下，这些可观测量空间是否总能继承所在矩阵代数的代数结构。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes rank-deficient joint matrices whenever both marginals are units, and includes scalar invertible marginals. Cases with a noninvertible marginal lie outside Corollary 4.5 and the stated assertion.",
+        "correspondence": {
+          "conclusion": "There exist complex unital star subalgebras whose carriers are the two entire conditional domains, with the first witness for B and the second for A. Both conditions must hold for each eligible state.",
+          "correspondence": "Finite dimensions give norm closure for the carrier of a complex star subalgebra. Lemma 5.8 ensures that both conditional domains already contain the respective unit.",
+          "definitions": "Definition 5.5, equations (5.6) and (5.7), defines the two domains through the commutants of the first and second marginals, in the order recorded by the two frozen Lean definitions.",
+          "hypotheses": "Corollary 4.5 requires a joint density state with both marginals invertible. The subtype encodes positivity and ordinary trace one, and the two IsUnit premises encode invertibility.",
+          "reviewer": "site-review-usbMPzBWtPkv4QscPMaF8tBqtuvm5rXLpPA1SV8K5hg",
+          "scope": "The target is the two-qubit instance in footnote 13. The general-dimensional negative answer reported in the surrounding paragraph and the future directions in Section 6 have separate source coordinates.",
+          "source_statement": "Footnote 13 of the fixed QPL 2021 paper asks whether the two conditional domains of every two-qubit density matrix are C-star subalgebras, following the general question after Example 5.10."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses its matrix, CStarMatrix, Kronecker product, IsUnit and StarSubalgebra definitions. Its source relies on Corollary 4.5, Definition 5.5 and Lemma 5.8. The pinned TrureTuring module is used for the proof submission.",
+        "domains": "The two local algebras are M₂(ℂ). The joint algebra has pairs of two-valued indices in each matrix slot. Each marginal trace removes precisely the tensor factor named by its subscript.",
+        "evidence": {
+          "audit_sha256": "270b8b40e71bac770fcfff13aefa3eb73d34f44e264d79b54940fa08b519c1cd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0beecbe1bf469de1283e78d246b7124e09ceb6ab654a29a6c62e09deb065bd5f"
+        },
+        "nonvacuity": "Example 4.8 gives a positive trace-one Bohm EPR state with both marginals equal to half the identity. Lemma 5.8 gives an identity element in each tested domain.",
+        "preparer": "site-publication-3fe0e90d24396b36f57e2671938646dd26e3f6b8",
+        "reviewer": "site-review-usbMPzBWtPkv4QscPMaF8tBqtuvm5rXLpPA1SV8K5hg",
+        "source_sha256": "b71120c4a8b4ee09851fd89d0e0fd85115ac8ab6612de9998e9ec0667a13f217",
+        "target_digest": "c48bb5ee03422aec8b70814b9e53cba668144dfec62b8530466f4395def7417a"
+      },
       "source": {
         "authors": [
           "Arthur J. Parzygnat"
@@ -34,7 +58,7 @@
         "revision": "3fe0e90d24396b36f57e2671938646dd26e3f6b8",
         "sha256": "b71120c4a8b4ee09851fd89d0e0fd85115ac8ab6612de9998e9ec0667a13f217"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c48bb5ee03422aec8b70814b9e53cba668144dfec62b8530466f4395def7417a"
     }
   }
