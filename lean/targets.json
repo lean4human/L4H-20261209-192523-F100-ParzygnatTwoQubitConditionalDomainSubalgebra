@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192523-F100-ParzygnatTwoQubitConditionalDomainSubalgebra",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let the first and second qubit algebras be $\\mathcal A=M_2(\\mathbb C)$ and $\\mathcal B=M_2(\\mathbb C)$. For a joint density matrix $\\nu$, write $\\rho=\\operatorname{Tr}_B(\\nu)$ and $\\sigma=\\operatorname{Tr}_A(\\nu)$ for its marginals. Define the conditional domains by\n$$\n\\begin{aligned}\nB_\\nu &= \\{ B\\in\\mathcal B : [\\rho,\\operatorname{Tr}_B(\\nu(I_2\\otimes B))]=0 \\},\\\\\nA_\\nu &= \\{ A\\in\\mathcal A : [\\sigma,\\operatorname{Tr}_A((A\\otimes I_2)\\nu)]=0 \\}.\n\\end{aligned}\n$$\nFor every $\\nu$ with both $\\rho$ and $\\sigma$ invertible, are $B_\\nu$ and $A_\\nu$ both $C^*$-subalgebras of their respective matrix algebras?",
+          "title": "Parzygnat’s conjecture that two-qubit conditional domains are C∗-subalgebras",
+          "value": "The conditional domains are the largest operator systems on which the corresponding conditionals are positive. The conjecture asks whether, for two qubits, these spaces of observables always also carry the inherited algebra structure."
+        },
+        "zh": {
+          "statement": "设第一和第二个量子比特的矩阵代数分别为 $\\mathcal A=M_2(\\mathbb C)$ 和 $\\mathcal B=M_2(\\mathbb C)$。对联合密度矩阵 $\\nu$，记其边缘密度矩阵为 $\\rho=\\operatorname{Tr}_B(\\nu)$ 和 $\\sigma=\\operatorname{Tr}_A(\\nu)$。定义条件域\n$$\n\\begin{aligned}\nB_\\nu &= \\{ B\\in\\mathcal B : [\\rho,\\operatorname{Tr}_B(\\nu(I_2\\otimes B))]=0 \\},\\\\\nA_\\nu &= \\{ A\\in\\mathcal A : [\\sigma,\\operatorname{Tr}_A((A\\otimes I_2)\\nu)]=0 \\}.\n\\end{aligned}\n$$\n对每个使 $\\rho$ 和 $\\sigma$ 均可逆的 $\\nu$，$B_\\nu$ 和 $A_\\nu$ 是否都是各自矩阵代数的 $C^*$-子代数？",
+          "title": "Parzygnat 的双量子比特条件域 C∗-子代数猜想",
+          "value": "条件域是使相应条件映射保持正性的最大算子系统。该猜想问，在双量子比特情形下，这些可观测量空间是否总能继承所在矩阵代数的代数结构。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arthur J. Parzygnat"
+        ],
+        "locator": "§5, footnote 13 after Example 5.10, printed and PDF p. 10. The two domains are defined in Definition 5.5, Eq. (5.7), on the same page. The marginal assumptions are in Corollary 4.5, p. 6.",
+        "path": "README.md",
+        "prior_credit": "Arthur J. Parzygnat proposes the two-qubit assertion in footnote 13. TrureTuring formally refutes it at the cited fixed revision using a two-qubit density state with invertible marginals whose second-factor conditional domain fails closure under multiplication.",
+        "revision": "3fe0e90d24396b36f57e2671938646dd26e3f6b8",
+        "sha256": "b71120c4a8b4ee09851fd89d0e0fd85115ac8ab6612de9998e9ec0667a13f217"
+      },
+      "state": "preparing",
+      "target_digest": "c48bb5ee03422aec8b70814b9e53cba668144dfec62b8530466f4395def7417a"
+    }
+  }
 }
