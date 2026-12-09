@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let the first and second qubit algebras be $\\mathcal A=M_2(\\mathbb C)$ and $\\mathcal B=M_2(\\mathbb C)$.",
+      "id": "two-qubit-algebras",
+      "lean_fragment": "abbrev ParzygnatTwoQubit.LocalMatrix := Matrix (Fin 2) (Fin 2) ℂ\nabbrev ParzygnatTwoQubit.JointMatrix := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The joint matrix $\\nu$ is positive semidefinite with ordinary matrix trace $1$.",
+      "id": "density-state",
+      "lean_fragment": "/-- A positive semidefinite two-qubit matrix of trace one. -/\ndef ParzygnatTwoQubit.DensityState :=\n  {ν : CStarMatrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ // 0 ≤ ν ∧ Matrix.trace ν = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\nu$, write $\\rho=\\operatorname{Tr}_B(\\nu)$ and $\\sigma=\\operatorname{Tr}_A(\\nu)$ for its marginals.",
+      "id": "partial-traces-and-marginals",
+      "lean_fragment": "/-- Trace out the second qubit, leaving a matrix on the first qubit. -/\nnoncomputable def ParzygnatTwoQubit.partialTraceRight (joint : ParzygnatTwoQubit.JointMatrix) :\n    ParzygnatTwoQubit.LocalMatrix :=\n  fun a c => ∑ b : Fin 2, joint (a, b) (c, b)\n\n/-- Trace out the first qubit, leaving a matrix on the second qubit. -/\nnoncomputable def ParzygnatTwoQubit.partialTraceLeft (joint : ParzygnatTwoQubit.JointMatrix) :\n    ParzygnatTwoQubit.LocalMatrix :=\n  fun b d => ∑ a : Fin 2, joint (a, b) (a, d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B_\\nu &= \\{ B\\in\\mathcal B : [\\rho,\\operatorname{Tr}_B(\\nu(I_2\\otimes B))]=0 \\},\\\\",
+      "id": "conditional-domain-B",
+      "lean_fragment": "/-- The conditional domain in the second factor, from Definition 5.5. -/\nnoncomputable def ParzygnatTwoQubit.conditionalDomainB (ν : ParzygnatTwoQubit.JointMatrix) :\n    Set ParzygnatTwoQubit.LocalMatrix :=\n  {B | Commute (ParzygnatTwoQubit.partialTraceRight ν)\n    (ParzygnatTwoQubit.partialTraceRight (ν * (1 ⊗ₖ B)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_\\nu &= \\{ A\\in\\mathcal A : [\\sigma,\\operatorname{Tr}_A((A\\otimes I_2)\\nu)]=0 \\}.",
+      "id": "conditional-domain-A",
+      "lean_fragment": "/-- The conditional domain in the first factor, from Definition 5.5. -/\nnoncomputable def ParzygnatTwoQubit.conditionalDomainA (ν : ParzygnatTwoQubit.JointMatrix) :\n    Set ParzygnatTwoQubit.LocalMatrix :=\n  {A | Commute (ParzygnatTwoQubit.partialTraceLeft ν)\n    (ParzygnatTwoQubit.partialTraceLeft ((A ⊗ₖ 1) * ν))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $\\nu$ with both $\\rho$ and $\\sigma$ invertible",
+      "id": "universal-invertible-marginals",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ν : ParzygnatTwoQubit.DensityState,\n    IsUnit (ParzygnatTwoQubit.partialTraceRight ν.1) →\n    IsUnit (ParzygnatTwoQubit.partialTraceLeft ν.1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "are $B_\\nu$ and $A_\\nu$ both $C^*$-subalgebras of their respective matrix algebras?",
+      "id": "both-C-star-subalgebras",
+      "lean_fragment": "    ∃ S T : StarSubalgebra ℂ ParzygnatTwoQubit.LocalMatrix,\n      (S : Set ParzygnatTwoQubit.LocalMatrix) = ParzygnatTwoQubit.conditionalDomainB ν.1 ∧\n      (T : Set ParzygnatTwoQubit.LocalMatrix) = ParzygnatTwoQubit.conditionalDomainA ν.1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3fe0e90d24396b36f57e2671938646dd26e3f6b8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the universal two-qubit conjecture with both marginals invertible and both conditional domains required to be complex unital star subalgebras. The fixed TrureTuring result supplies a counterexample in the second conditional domain.",
+      "credit": "Arthur J. Parzygnat proposes the two-qubit conjecture in footnote 13 of Conditional Distributions for Quantum Systems (QPL 2021). The later formal disproof belongs to the fixed TrureTuring declaration ConditionalDomainSubalgebraRefutation.result.",
+      "motivation": "Conditional domains identify the observables on which the quantum conditionals are positive. The two-qubit conjecture asks whether those operator systems always inherit the full subalgebra structure of their ambient matrix algebras.",
+      "statement": "Let the first and second qubit algebras be $\\mathcal A=M_2(\\mathbb C)$ and $\\mathcal B=M_2(\\mathbb C)$. For a joint density matrix $\\nu$, write $\\rho=\\operatorname{Tr}_B(\\nu)$ and $\\sigma=\\operatorname{Tr}_A(\\nu)$ for its marginals. Define the conditional domains by\n$$\n\\begin{aligned}\nB_\\nu &= \\{ B\\in\\mathcal B : [\\rho,\\operatorname{Tr}_B(\\nu(I_2\\otimes B))]=0 \\},\\\\\nA_\\nu &= \\{ A\\in\\mathcal A : [\\sigma,\\operatorname{Tr}_A((A\\otimes I_2)\\nu)]=0 \\}.\n\\end{aligned}\n$$\nFor every $\\nu$ with both $\\rho$ and $\\sigma$ invertible, are $B_\\nu$ and $A_\\nu$ both $C^*$-subalgebras of their respective matrix algebras?",
+      "title": "Parzygnat’s conjecture that two-qubit conditional domains are C∗-subalgebras"
+    },
+    "zh": {
+      "contribution": "冻结目标完整保留两边缘均可逆的假设和两个条件域同时为复含幺星子代数的结论。TrureTuring 固定声明以第二因子条件域的反例否证这一全称命题。",
+      "credit": "Arthur J. Parzygnat 在 QPL 2021 论文《Conditional Distributions for Quantum Systems》脚注 13 提出双量子比特猜想。后续形式化否证归于 TrureTuring 固定声明 ConditionalDomainSubalgebraRefutation.result。",
+      "motivation": "条件域刻画量子条件映射保持正性的可观测量范围。双量子比特猜想问，这两个算子系统是否总能继承各自矩阵代数的子代数结构。",
+      "statement": "设第一和第二个量子比特的矩阵代数分别为 $\\mathcal A=M_2(\\mathbb C)$ 和 $\\mathcal B=M_2(\\mathbb C)$。对联合密度矩阵 $\\nu$，记其边缘密度矩阵为 $\\rho=\\operatorname{Tr}_B(\\nu)$ 和 $\\sigma=\\operatorname{Tr}_A(\\nu)$。定义条件域\n$$\n\\begin{aligned}\nB_\\nu &= \\{ B\\in\\mathcal B : [\\rho,\\operatorname{Tr}_B(\\nu(I_2\\otimes B))]=0 \\},\\\\\nA_\\nu &= \\{ A\\in\\mathcal A : [\\sigma,\\operatorname{Tr}_A((A\\otimes I_2)\\nu)]=0 \\}.\n\\end{aligned}\n$$\n对每个使 $\\rho$ 和 $\\sigma$ 均可逆的 $\\nu$，$B_\\nu$ 和 $A_\\nu$ 是否都是各自矩阵代数的 $C^*$-子代数？",
+      "title": "Parzygnat 的双量子比特条件域 C∗-子代数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192523-F100-ParzygnatTwoQubitConditionalDomainSubalgebra",
+  "review_scope": {
+    "boundary_cases": "The target includes rank-deficient joint matrices whenever both marginals are units, and includes scalar invertible marginals. Cases with a noninvertible marginal lie outside Corollary 4.5 and the stated assertion.",
+    "correspondence": {
+      "conclusion": "There exist complex unital star subalgebras whose carriers are the two entire conditional domains, with the first witness for B and the second for A. Both conditions must hold for each eligible state.",
+      "correspondence": "Finite dimensions give norm closure for the carrier of a complex star subalgebra. Lemma 5.8 ensures that both conditional domains already contain the respective unit.",
+      "definitions": "Definition 5.5, equations (5.6) and (5.7), defines the two domains through the commutants of the first and second marginals, in the order recorded by the two frozen Lean definitions.",
+      "hypotheses": "Corollary 4.5 requires a joint density state with both marginals invertible. The subtype encodes positivity and ordinary trace one, and the two IsUnit premises encode invertibility.",
+      "reviewer": "site-review-usbMPzBWtPkv4QscPMaF8tBqtuvm5rXLpPA1SV8K5hg",
+      "scope": "The target is the two-qubit instance in footnote 13. The general-dimensional negative answer reported in the surrounding paragraph and the future directions in Section 6 have separate source coordinates.",
+      "source_statement": "Footnote 13 of the fixed QPL 2021 paper asks whether the two conditional domains of every two-qubit density matrix are C-star subalgebras, following the general question after Example 5.10."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses its matrix, CStarMatrix, Kronecker product, IsUnit and StarSubalgebra definitions. Its source relies on Corollary 4.5, Definition 5.5 and Lemma 5.8. The pinned TrureTuring module is used for the proof submission.",
+    "domains": "The two local algebras are M₂(ℂ). The joint algebra has pairs of two-valued indices in each matrix slot. Each marginal trace removes precisely the tensor factor named by its subscript.",
+    "nonvacuity": "Example 4.8 gives a positive trace-one Bohm EPR state with both marginals equal to half the identity. Lemma 5.8 gives an identity element in each tested domain.",
+    "preparer": "site-publication-3fe0e90d24396b36f57e2671938646dd26e3f6b8",
+    "reviewer": "site-review-usbMPzBWtPkv4QscPMaF8tBqtuvm5rXLpPA1SV8K5hg",
+    "source_sha256": "b71120c4a8b4ee09851fd89d0e0fd85115ac8ab6612de9998e9ec0667a13f217",
+    "target_digest": "c48bb5ee03422aec8b70814b9e53cba668144dfec62b8530466f4395def7417a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arthur J. Parzygnat"
+    ],
+    "locator": "§5, footnote 13 after Example 5.10, printed and PDF p. 10. The two domains are defined in Definition 5.5, Eq. (5.7), on the same page. The marginal assumptions are in Corollary 4.5, p. 6.",
+    "path": "README.md",
+    "prior_credit": "Arthur J. Parzygnat proposes the two-qubit assertion in footnote 13. TrureTuring formally refutes it at the cited fixed revision using a two-qubit density state with invertible marginals whose second-factor conditional domain fails closure under multiplication.",
+    "revision": "3fe0e90d24396b36f57e2671938646dd26e3f6b8",
+    "sha256": "b71120c4a8b4ee09851fd89d0e0fd85115ac8ab6612de9998e9ec0667a13f217"
+  },
+  "source_digest": "b71120c4a8b4ee09851fd89d0e0fd85115ac8ab6612de9998e9ec0667a13f217",
+  "sources": {
+    "README.md": {
+      "sha256": "b71120c4a8b4ee09851fd89d0e0fd85115ac8ab6612de9998e9ec0667a13f217"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder Kronecker\n\nabbrev ParzygnatTwoQubit.LocalMatrix := Matrix (Fin 2) (Fin 2) ℂ\nabbrev ParzygnatTwoQubit.JointMatrix := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\n\n/-- A positive semidefinite two-qubit matrix of trace one. -/\ndef ParzygnatTwoQubit.DensityState :=\n  {ν : CStarMatrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ // 0 ≤ ν ∧ Matrix.trace ν = 1}\n\n/-- Trace out the second qubit, leaving a matrix on the first qubit. -/\nnoncomputable def ParzygnatTwoQubit.partialTraceRight (joint : ParzygnatTwoQubit.JointMatrix) :\n    ParzygnatTwoQubit.LocalMatrix :=\n  fun a c => ∑ b : Fin 2, joint (a, b) (c, b)\n\n/-- Trace out the first qubit, leaving a matrix on the second qubit. -/\nnoncomputable def ParzygnatTwoQubit.partialTraceLeft (joint : ParzygnatTwoQubit.JointMatrix) :\n    ParzygnatTwoQubit.LocalMatrix :=\n  fun b d => ∑ a : Fin 2, joint (a, b) (a, d)\n\n/-- The conditional domain in the second factor, from Definition 5.5. -/\nnoncomputable def ParzygnatTwoQubit.conditionalDomainB (ν : ParzygnatTwoQubit.JointMatrix) :\n    Set ParzygnatTwoQubit.LocalMatrix :=\n  {B | Commute (ParzygnatTwoQubit.partialTraceRight ν)\n    (ParzygnatTwoQubit.partialTraceRight (ν * (1 ⊗ₖ B)))}\n\n/-- The conditional domain in the first factor, from Definition 5.5. -/\nnoncomputable def ParzygnatTwoQubit.conditionalDomainA (ν : ParzygnatTwoQubit.JointMatrix) :\n    Set ParzygnatTwoQubit.LocalMatrix :=\n  {A | Commute (ParzygnatTwoQubit.partialTraceLeft ν)\n    (ParzygnatTwoQubit.partialTraceLeft ((A ⊗ₖ 1) * ν))}\n\n/-- The universal assertion from footnote 13 of arXiv:2102.01529v3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ν : ParzygnatTwoQubit.DensityState,\n    IsUnit (ParzygnatTwoQubit.partialTraceRight ν.1) →\n    IsUnit (ParzygnatTwoQubit.partialTraceLeft ν.1) →\n    ∃ S T : StarSubalgebra ℂ ParzygnatTwoQubit.LocalMatrix,\n      (S : Set ParzygnatTwoQubit.LocalMatrix) = ParzygnatTwoQubit.conditionalDomainB ν.1 ∧\n      (T : Set ParzygnatTwoQubit.LocalMatrix) = ParzygnatTwoQubit.conditionalDomainA ν.1\n",
+    "state": "preparing",
+    "target_digest": "c48bb5ee03422aec8b70814b9e53cba668144dfec62b8530466f4395def7417a"
+  },
+  "target_id": "proposition"
+}
