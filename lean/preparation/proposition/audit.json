@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The nine-by-nine rank-two counterexample reported in the main text has local dimensions three and three and lies outside this specialization.",
+      "clause": "two-qubit-algebras",
+      "conclusion": "Each conditional domain is tested as a subalgebra of its own two-by-two matrix factor.",
+      "definitions": "Both local algebras are square complex matrices indexed by Fin 2, and paired indices give the four-dimensional joint matrix.",
+      "dependencies": "The fixed target uses Mathlib Matrix and the finite index types Fin 2 and Fin 2 × Fin 2.",
+      "hypotheses": "The manuscript chooses the two-qubit specialization of the matrix-algebra setting of Corollary 4.5.",
+      "nonvacuity": "Example 4.8 in the paper exhibits a two-qubit joint state with both local factors of dimension two.",
+      "quantifiers": "The two local dimensions are fixed at two throughout the universal quantifier over joint states.",
+      "scope_and_credit": "Parzygnat’s footnote 13 supplies the two-qubit question as read in the paper’s bipartite matrix setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The joint matrix may be singular. The state assumptions impose neither purity nor global invertibility.",
+      "clause": "density-state",
+      "conclusion": "The two-domain conclusion is tested for each density state whose two marginals meet the later unit hypotheses.",
+      "definitions": "DensityState is a subtype of the four-by-four complex matrices satisfying positive semidefiniteness and ordinary trace one.",
+      "dependencies": "Mathlib supplies the CStarMatrix order and Matrix.trace used to express the normalized density condition.",
+      "hypotheses": "Lean uses 0 ≤ ν in the CStarMatrix order and Matrix.trace ν = 1 in the subtype.",
+      "nonvacuity": "The Bohm EPR state of Example 4.8 has trace one and positive semidefinite rank one.",
+      "quantifiers": "The universal state binder ranges over every joint two-qubit density matrix, including mixed states.",
+      "scope_and_credit": "Corollary 4.5 introduces the joint density state on the tensor product used later in Definition 5.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A marginal may be scalar or have repeated eigenvalues. The partial trace formulas still apply in either case.",
+      "clause": "partial-traces-and-marginals",
+      "conclusion": "The right trace supplies rho to the second-factor test and the left trace supplies sigma to the first-factor test.",
+      "definitions": "partialTraceRight sums joint (a,b) (c,b) over b, and partialTraceLeft sums joint (a,b) (a,d) over a.",
+      "dependencies": "The partial trace definitions use Mathlib finite sums over the traced factor and leave indices of the other factor.",
+      "hypotheses": "The underlying joint matrix of the state is passed to both sums. Each sum uses ordinary, unnormalized partial trace.",
+      "nonvacuity": "In Example 4.8 both partial traces give half the two-by-two identity as a concrete check of normalization.",
+      "quantifiers": "For each joint matrix the two indexed sums define a unique first marginal and a unique second marginal.",
+      "scope_and_credit": "Corollary 4.5 gives the two marginal states, and Definition 5.5 uses their respective commutants.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When B is the identity the commutator is that of ρ with itself, consistent with Lemma 5.8.",
+      "clause": "conditional-domain-B",
+      "conclusion": "Equation (5.6) makes membership in the first marginal commutant equivalent to the zero commutator shown in the manuscript.",
+      "definitions": "The carrier is the set of B for which the second-factor trace of ν(1⊗B) commutes with the first marginal.",
+      "dependencies": "The Lean clause uses Matrix multiplication, the Kronecker product, partialTraceRight and Commute.",
+      "hypotheses": "Substitute the two-by-two identity in the first tensor slot and use the second-factor partial trace of ν as ρ.",
+      "nonvacuity": "The second conditional domain always contains the identity, and its carrier is therefore nonempty.",
+      "quantifiers": "For a fixed joint state the membership test ranges over every matrix B in the second local factor.",
+      "scope_and_credit": "Definition 5.5, Eq. (5.7), gives Bν in the second factor. The fixed TrureTuring refutation uses this domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When A is the identity the commutator is that of σ with itself, consistent with Lemma 5.8.",
+      "clause": "conditional-domain-A",
+      "conclusion": "Equation (5.6) makes membership in the second marginal commutant equivalent to the zero commutator shown in the manuscript.",
+      "definitions": "The carrier is the set of A for which the first-factor trace of (A⊗1)ν commutes with the second marginal.",
+      "dependencies": "The Lean clause uses Matrix multiplication, the Kronecker product, partialTraceLeft and Commute.",
+      "hypotheses": "Substitute the two-by-two identity in the second tensor slot and use the first-factor partial trace of ν as σ.",
+      "nonvacuity": "The first conditional domain always contains the identity, and its carrier is therefore nonempty.",
+      "quantifiers": "For a fixed joint state the membership test ranges over every matrix A in the first local factor.",
+      "scope_and_credit": "Definition 5.5, Eq. (5.7), supplies this first-factor domain and its ordered tensor product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "States with a singular marginal fall outside the assertion. Singular joint states with two invertible marginals are included.",
+      "clause": "universal-invertible-marginals",
+      "conclusion": "The simultaneous subalgebra condition is asserted for every density state satisfying both marginal hypotheses.",
+      "definitions": "In a square matrix algebra IsUnit means invertible. The two predicates apply to the two marginal density matrices.",
+      "dependencies": "The premises use the two frozen partial trace definitions and Mathlib IsUnit.",
+      "hypotheses": "The right and left partial traces must each be invertible as stated in Corollary 4.5.",
+      "nonvacuity": "Example 4.8 supplies both invertible marginals because each is one half of the two-by-two identity.",
+      "quantifiers": "Lean quantifies over every DensityState and then places both unit conditions before the conclusion.",
+      "scope_and_credit": "The invertibility premises come from Corollary 4.5 through Lemma 5.1 and Definition 5.5, in the setting of footnote 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A failure of multiplication in either domain falsifies the conjunction for that state, even if the other domain is a subalgebra.",
+      "clause": "both-C-star-subalgebras",
+      "conclusion": "The two carrier equalities under a conjunction express that both domains are C-star subalgebras in the positive direction.",
+      "definitions": "In finite dimension any complex linear subspace is norm closed. Lemma 5.8 supplies the ambient identity in each carrier.",
+      "dependencies": "Mathlib StarSubalgebra records the unital complex star-subalgebra structure. Finite dimensionality supplies norm closure.",
+      "hypotheses": "For every joint density state with two invertible marginals, the assertion requires the whole of each conditional domain.",
+      "nonvacuity": "Example 5.10 supplies a case where the two conditional domains are indeed subalgebras, and the fixed disproof supplies a contrasting case.",
+      "quantifiers": "The witnesses S and T are existential inside the universal state binder, so the subalgebras can depend on the state.",
+      "scope_and_credit": "Parzygnat proposes the universal assertion in footnote 13. TrureTuring’s fixed result gives a subsequent refutation through the second domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0beecbe1bf469de1283e78d246b7124e09ceb6ab654a29a6c62e09deb065bd5f",
+  "repository": "lean4human/L4H-20261209-192523-F100-ParzygnatTwoQubitConditionalDomainSubalgebra",
+  "reviewer_operation": "site-review-usbMPzBWtPkv4QscPMaF8tBqtuvm5rXLpPA1SV8K5hg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Footnote 13 specializes the preceding conditional-domain question to two qubits. Corollary 4.5 provides the density state and the two invertible marginals. Definition 5.5 and equations (5.6) and (5.7) provide both domain tests with their ordered factors. Lemma 5.8 supplies the identity and the operator-system structure. The frozen Lean proposition accounts for every such joint state and asks for both entire carriers to be subalgebras. The report of a nine-by-nine counterexample addresses the broader question. The registered TrureTuring declaration refutes the two-qubit assertion separately.",
+  "source_digest": "b71120c4a8b4ee09851fd89d0e0fd85115ac8ab6612de9998e9ec0667a13f217",
+  "target_id": "proposition"
+}
